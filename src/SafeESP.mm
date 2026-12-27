@@ -72,7 +72,7 @@
 static SafeESPView *gOverlay = nil;
 
 BOOL SafeESPAttachToWindow(UIWindow *window) {
-    NSAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
+    NSCAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
     if (!window || gOverlay) return NO;
     SafeESPView *view = [[SafeESPView alloc] initWithFrame:window.bounds];
     view.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
@@ -88,7 +88,7 @@ BOOL SafeESPAttachToWindow(UIWindow *window) {
 }
 
 void SafeESPSetTargets(const SafeESPTarget *targets, NSUInteger count) {
-    NSAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
+    NSCAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
     if (!gOverlay) return;
     NSMutableArray<NSValue *> *rects = [NSMutableArray arrayWithCapacity:count];
     NSMutableArray<NSString *> *labels = [NSMutableArray arrayWithCapacity:count];
@@ -107,7 +107,7 @@ void SafeESPSetTargets(const SafeESPTarget *targets, NSUInteger count) {
 }
 
 void SafeESPDetach(void) {
-    NSAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
+    NSCAssert(NSThread.isMainThread, @"SafeESP calls must run on the main thread.");
     [gOverlay removeFromSuperview];
     gOverlay = nil;
 }
